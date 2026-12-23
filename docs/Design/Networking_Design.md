@@ -27,7 +27,7 @@
 | 抽象 | [INetworkLobby.cs](../../Assets/Src/Network/INetworkLobby.cs) | 常時 | `INetworkLobby` / `NetworkLobby`(provider) / `UnavailableLobby` |
 | 実装 | [NetcodeRelayLobby.cs](../../Assets/Src/Network/NetcodeRelayLobby.cs) | `#if UGS_NETCODE` | Netcode+Relay 実通信・スロット同期 |
 | UI | [NetworkLobbyPanel.cs](../../Assets/Src/Network/NetworkLobbyPanel.cs) | 常時 | NETアイコン→メニュー→建てる/入る→ロスター表示 |
-| 統合 | [WorldMapSceneController.cs](../../Assets/Src/System/WorldMapSceneController.cs) | 常時 | パネル生成・ネット稼働中の募集枠反映 |
+| 統合 | [WorldMapSceneController.cs](../../Assets/Src/WorldMap/WorldMapSceneController.cs) | 常時 | パネル生成・ネット稼働中の募集枠反映 |
 
 **なぜ `#if UGS_NETCODE` か**: 未導入のまま `using Unity.Netcode;` 等を書くと全スクリプトが
 コンパイル不能になり（[CLAUDE.md] の警告）プロジェクトが丸ごと止まる。実装は丸ごとガードし、

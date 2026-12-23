@@ -1,12 +1,12 @@
 using UnityEngine;
 
 /// <summary>
-/// ボススプライト(Resources/Images/Test の AllChara_N)を名前で解決する共通処理。
+/// ボススプライト(Resources/Images/BossSheet の AllChara_N)を名前で解決する共通処理。
 /// 登場演出(BossIntroPhase)と弾幕フェーズ(DodgeEnemyManager)の見た目を一致させるために使う。
 /// </summary>
 public static class BossSpriteResolver
 {
-    public const string SheetPath = "Images/Test";
+    public const string SheetPath = "Images/BossSheet";
     public const string DefaultSpriteName = "AllChara_0";
 
     /// <summary>
@@ -20,7 +20,7 @@ public static class BossSpriteResolver
         if (sprites == null || sprites.Length == 0)
         {
             Debug.LogError($"[BossSpriteResolver] Resources/{SheetPath} からスプライトを読み込めませんでした。" +
-                $"Assets/Resources/Images/Test.png が存在し SpriteMode=Multiple でスライスされているか確認してください。");
+                $"Assets/Resources/Images/BossSheet.png が存在し SpriteMode=Multiple でスライスされているか確認してください。");
             return null;
         }
         for (int i = 0; i < sprites.Length; i++)

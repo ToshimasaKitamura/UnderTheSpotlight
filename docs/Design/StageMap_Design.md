@@ -138,8 +138,8 @@
   （[Networking_Design.md](Networking_Design.md#7-既知の範囲今回は未実装今後)）。
 - `Esc`/`X` でタイトルへ戻る。
 
-> 実装: [WorldMapSceneController](../../Assets/Src/System/WorldMapSceneController.cs)(入力・集合判定・カーソル同期)、
-> [WorldMapView](../../Assets/Src/System/WorldMapView.cs)(ノード/カーソル/募集枠/カウントダウン描画)。
+> 実装: [WorldMapSceneController](../../Assets/Src/WorldMap/WorldMapSceneController.cs)(入力・集合判定・カーソル同期)、
+> [WorldMapView](../../Assets/Src/WorldMap/WorldMapView.cs)(ノード/カーソル/募集枠/カウントダウン描画)。
 
 ### 連戦中の小演出
 - ボス撃破 → 「敵撃破! +N exp / +M bombs」フラッシュ(2秒) → 次ボス入場アニメ

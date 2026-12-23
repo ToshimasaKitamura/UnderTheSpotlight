@@ -231,7 +231,7 @@ public class BossIntroPhase : MonoBehaviour, IBattlePhase
     }
 
     /// <summary>
-    /// ボスを探すか、なければ生成する。スプライトは常にTest.pngから設定する。
+    /// ボスを探すか、なければ生成する。スプライトは常にBossSheet.png から設定する。
     /// </summary>
     private EnemyOnFieldController FindOrCreateBoss()
     {
@@ -272,7 +272,7 @@ public class BossIntroPhase : MonoBehaviour, IBattlePhase
                 return controller;
             }
 
-            // スプライトをTest.pngから設定
+            // スプライトをBossSheet.png から設定
             var bossSprite = LoadBossSprite();
             if (bossSprite != null)
             {
@@ -305,7 +305,7 @@ public class BossIntroPhase : MonoBehaviour, IBattlePhase
             go.name = "Boss";
             var spawnerController = go.GetComponent<EnemyOnFieldController>() ?? go.AddComponent<EnemyOnFieldController>();
 
-            // スプライトをTest.pngから設定
+            // スプライトをBossSheet.png から設定
             var spawnerSr = go.GetComponent<SpriteRenderer>();
             if (spawnerSr == null)
             {
@@ -328,13 +328,13 @@ public class BossIntroPhase : MonoBehaviour, IBattlePhase
         }
 
         // なければ仮のボスを生成
-        Debug.LogWarning("[BossIntroPhase] EnemyOnFieldControllerが見つかりません。Test.pngからボスを生成します。");
+        Debug.LogWarning("[BossIntroPhase] EnemyOnFieldControllerが見つかりません。BossSheet.png からボスを生成します。");
 
         var bossGo = new GameObject("Boss", typeof(SpriteRenderer), typeof(EnemyOnFieldController));
         var bossSr = bossGo.GetComponent<SpriteRenderer>();
         bossSr.sortingOrder = 50;
 
-        // Test.png（AllCharaスプライトシート）からボス用スプライトを読み込む
+        // BossSheet.png（AllCharaスプライトシート）からボス用スプライトを読み込む
         // AllChara_0 を使用（最初のキャラクター）
         var loadedSprite = LoadBossSprite();
         if (loadedSprite != null)
