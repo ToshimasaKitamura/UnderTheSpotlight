@@ -433,13 +433,14 @@ public class SceneObjectManager : EditorWindow
             var deckController = battleManager.GetComponent<PartyDeckController>();
             var enemyState = battleManager.GetComponent<EnemyRuntimeState>();
             var hpController = battleManager.GetComponent<SharedHpController>();
-            var runProgress = battleManager.GetComponent<RunProgress>();
 
             DrawComponentStatus("BattleStateMachine", stateMachine != null);
             DrawComponentStatus("PartyDeckController", deckController != null);
             DrawComponentStatus("EnemyRuntimeState", enemyState != null);
             DrawComponentStatus("SharedHpController", hpController != null);
-            DrawComponentStatus("RunProgress", runProgress != null);
+            // RunProgress はシーンに置かない(常駐の RunProgress.Instance を使う)。置かれていたら不具合なので表示する
+            if (battleManager.GetComponent<RunProgress>() != null)
+                EditorGUILayout.HelpBox("RunProgress がシーンに置かれています。削除してください(進行データは常駐の RunProgress.Instance を使います)。", MessageType.Error);
         }
         else
         {
@@ -539,7 +540,7 @@ public class SceneObjectManager : EditorWindow
         var hpController = battleManager.AddComponent<SharedHpController>();
         hpController.maxHp = 5;
 
-        battleManager.AddComponent<RunProgress>();
+        // RunProgress はシーンに置かない(常駐の RunProgress.Instance が自動で作られる)
 
         // フェーズコンテナを作成
         CreatePhasesContainer(battleManager);

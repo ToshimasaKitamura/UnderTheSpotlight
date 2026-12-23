@@ -3,13 +3,54 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// 1ラン(マップ周回1回分)の進捗を保持するシーン常駐コンポーネント。
-/// SharedHpController と同じく BattleStateMachine GameObject 等にぶら下げる。
-/// Step A MVP: 現在ステージ・連戦の何体目か・取得経験値/ボムの累積のみ。
-/// セーブは Step C で実装。
+/// 進行データ(現在ステージ・連戦の何体目か・累積の経験値/ボム・クリア記録)を保持する。
+/// **アプリ起動中ずっと残る1つだけの常駐オブジェクト**で、<see cref="Instance"/> から使う。
+/// シーンには置かない(シーンに置くとシーン切替で破棄され、ワールドマップに戻った時点で
+/// クリア記録や報酬が消える。2026-12 まで BattleScene に置かれていてこの不具合が起きていた)。
+/// セーブは未実装のため、アプリを再起動するとリセットされる(docs/Design/StageMap_Design.md)。
 /// </summary>
 public class RunProgress : MonoBehaviour
 {
+    private static RunProgress instance;
+    private static bool creatingInstance;
+
+    /// <summary>常駐する唯一の進行データ。無ければ作る(シーンを跨いで残る)。</summary>
+    public static RunProgress Instance
+    {
+        get
+        {
+            if (instance == null)
+            {
+                var go = new GameObject("[RunProgress]");
+                creatingInstance = true;
+                try { instance = go.AddComponent<RunProgress>(); } // Awake はここで同期的に走る
+                finally { creatingInstance = false; }
+                DontDestroyOnLoad(go);
+            }
+            return instance;
+        }
+    }
+
+    // Domain Reload を切った高速再生でも前回の再生の値を持ち越さないよう、再生開始時に参照を捨てる
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics()
+    {
+        instance = null;
+        creatingInstance = false;
+    }
+
+    private void Awake()
+    {
+        if (creatingInstance) return; // Instance が作った正規の1つ
+
+        // ここに来るのは、シーンやプレハブに置かれた RunProgress。進行データは常駐の1つに集約するため、
+        // シーン側のものは使わない。黙って共存させると「どちらに記録したか」で食い違うので、エラーで知らせて外す。
+        Debug.LogError($"[RunProgress] '{name}' に RunProgress が置かれています。進行データは常駐の RunProgress.Instance を使うため、" +
+                       "シーン/プレハブには置かないでください(このコンポーネントは破棄します)。", this);
+        if (worldMap != null && Instance.worldMap == null) Instance.worldMap = worldMap; // Inspector 指定のマップだけは引き継ぐ
+        Destroy(this);
+    }
+
     [Header("ワールド")]
     [Tooltip("使用する WorldMapData。Inspector で指定。")]
     public WorldMapData worldMap;

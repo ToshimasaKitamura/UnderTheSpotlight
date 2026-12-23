@@ -173,7 +173,7 @@ GameTuning 拡張:
 
 **Step A — マップ最小 — ✅ 実装済み(視覚仕上げ4パス完了)**
 - ✅ `StageData` / `WorldMapData` (ScriptableObject 定義)
-- ✅ `RunProgress` (シーン常駐、現在ステージ・連戦インデックス・累積exp/bombs)
+- ✅ `RunProgress` (現在ステージ・連戦インデックス・累積exp/bombs・クリア記録)。**アプリ起動中ずっと残る常駐の1つ**(`RunProgress.Instance`)で、シーンには置かない。ワールドマップに戻ると `EndStage()` で「今のステージ」だけ消し、累積報酬とクリア記録は残す
 - ✅ `WorldMapPhase` (IBattlePhase) + `WorldMapView` (ノード UI)。独立シーンの操作はロビー方式(§6)。
 - ✅ `BattleStateMachine.State.WorldMap` 追加 + initialState で起動状態を切替可能
 - ✅ Dodge 終了時に `RunProgress.OnBossDefeated()` → 連戦継続なら CardSelect、完全クリアなら WorldMap へ

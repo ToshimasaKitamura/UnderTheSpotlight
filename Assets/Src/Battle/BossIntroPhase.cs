@@ -368,7 +368,7 @@ public class BossIntroPhase : MonoBehaviour, IBattlePhase
     private string ResolveBossSpriteName()
     {
         EnemyData data = null;
-        var run = FindObjectOfType<RunProgress>();
+        var run = RunProgress.Instance;
         if (run != null) data = run.CurrentBoss;
         if (data == null)
         {

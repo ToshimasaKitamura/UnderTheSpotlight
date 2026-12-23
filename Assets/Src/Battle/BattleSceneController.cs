@@ -4,13 +4,17 @@ using UnityEngine;
 /// バトルシーン専用のコントローラー。
 /// GameSceneManager から渡されたステージデータを元にバトルを開始します。
 /// BattleStateMachine と連携して動作します。
+///
+/// 実行順を他より先にしている理由: このクラスの Start が「今回戦うステージ/ボス」を RunProgress と
+/// EnemyRuntimeState に設定する。BattleStateMachine.Start(ボス登場演出の開始)が先に走ると、
+/// 前のバトルの進行データ(前のボス)を見て演出を始めてしまうため、必ずこちらを先に実行する。
 /// </summary>
+[DefaultExecutionOrder(-100)]
 public class BattleSceneController : MonoBehaviour
 {
     [Header("依存コンポーネント")]
     [SerializeField] private BattleStateMachine stateMachine;
     [SerializeField] private EnemyRuntimeState enemyState;
-    [SerializeField] private RunProgress runProgress;
 
     /// <summary>
     /// バトル終了時に呼び出されるイベント
@@ -21,7 +25,6 @@ public class BattleSceneController : MonoBehaviour
     {
         if (stateMachine == null) stateMachine = FindObjectOfType<BattleStateMachine>();
         if (enemyState == null) enemyState = FindObjectOfType<EnemyRuntimeState>();
-        if (runProgress == null) runProgress = FindObjectOfType<RunProgress>();
 
         // バトルステートマシンを CardSelect から開始（Start()より前に設定）
         if (stateMachine != null)
@@ -52,9 +55,14 @@ public class BattleSceneController : MonoBehaviour
 
             // RunProgress に記録(ステージがある場合のみ)。実際に戦うボスの番号から始める。
             // 上書き(デバッグの弾種検証)時は連戦ランプを乗せない=0 番から。
-            if (runProgress != null && stage != null)
+            if (stage != null)
             {
-                runProgress.BeginStage(stage, DebugLaunch.OverrideEnemy != null ? 0 : bossIdx);
+                RunProgress.Instance.BeginStage(stage, DebugLaunch.OverrideEnemy != null ? 0 : bossIdx);
+            }
+            else
+            {
+                // ステージ無し(BattleScene の直接再生など): 前のバトルの進行が残っていると別のボス扱いになるので消す
+                RunProgress.Instance.EndStage();
             }
 
             string label = chosen != null ? chosen.displayName : "(none)";
