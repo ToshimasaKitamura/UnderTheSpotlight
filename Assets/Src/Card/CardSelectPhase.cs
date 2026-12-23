@@ -157,8 +157,8 @@ public class CardSelectPhase : MonoBehaviour, IBattlePhase
     void Awake()
     {
         if (stateMachine == null) stateMachine = GetComponentInParent<BattleStateMachine>();
-        if (partyDeck == null) partyDeck = FindObjectOfType<PartyDeckController>();
-        if (frameUI == null) frameUI = FindObjectOfType<BattleFrameUI>();
+        if (partyDeck == null) partyDeck = FindFirstObjectByType<PartyDeckController>();
+        if (frameUI == null) frameUI = FindFirstObjectByType<BattleFrameUI>();
         ApplyTuning();
     }
 
@@ -185,13 +185,13 @@ public class CardSelectPhase : MonoBehaviour, IBattlePhase
         enabled = true;
 
         // HPバーを非表示
-        var hpGauge = FindObjectOfType<SharedHpGaugeUI>();
+        var hpGauge = FindFirstObjectByType<SharedHpGaugeUI>();
         if (hpGauge != null) hpGauge.SetVisible(false);
 
         // PartyDeckController が見つからない場合はエラー
         if (partyDeck == null)
         {
-            partyDeck = FindObjectOfType<PartyDeckController>();
+            partyDeck = FindFirstObjectByType<PartyDeckController>();
         }
         if (partyDeck == null)
         {
@@ -201,7 +201,7 @@ public class CardSelectPhase : MonoBehaviour, IBattlePhase
 
         if (frameUI == null)
         {
-            frameUI = FindObjectOfType<BattleFrameUI>();
+            frameUI = FindFirstObjectByType<BattleFrameUI>();
         }
         if (frameUI == null)
         {
@@ -222,8 +222,8 @@ public class CardSelectPhase : MonoBehaviour, IBattlePhase
 
         // 部位選択(カード確定直後にインラインで実施)の準備
         partTargets = new string[n];
-        if (enemyState == null) enemyState = FindObjectOfType<EnemyRuntimeState>();
-        if (partSelectPhase == null) partSelectPhase = FindObjectOfType<PartSelectPhase>();
+        if (enemyState == null) enemyState = FindFirstObjectByType<EnemyRuntimeState>();
+        if (partSelectPhase == null) partSelectPhase = FindFirstObjectByType<PartSelectPhase>();
         // 今ターンの敵予告部位を1つ選ぶ(旧 PartSelectPhase.Enter で行っていた処理を引き継ぐ)
         if (enemyState != null) enemyState.PickNextTelegraph(null);
 
@@ -1636,7 +1636,7 @@ public class CardSelectPhase : MonoBehaviour, IBattlePhase
         GameObject e = GameObject.Find("Enemy");
         if (e == null)
         {
-            var eoc = FindObjectOfType<EnemyOnFieldController>();
+            var eoc = FindFirstObjectByType<EnemyOnFieldController>();
             if (eoc != null) e = eoc.gameObject;
         }
         if (e == null) return;
@@ -1673,7 +1673,7 @@ public class CardSelectPhase : MonoBehaviour, IBattlePhase
         GameObject e = GameObject.Find("Enemy");
         if (e == null)
         {
-            var eoc = FindObjectOfType<EnemyOnFieldController>();
+            var eoc = FindFirstObjectByType<EnemyOnFieldController>();
             if (eoc != null) e = eoc.gameObject;
         }
         if (e == null) return null;

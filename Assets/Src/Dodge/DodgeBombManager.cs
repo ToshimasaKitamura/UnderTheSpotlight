@@ -38,13 +38,13 @@ public class DodgeBombManager : MonoBehaviour
     {
         if (refsResolved && bombController != null && danmakuManager != null) return true;
 
-        if (bombController == null) bombController = FindObjectOfType<BombController>();
+        if (bombController == null) bombController = FindFirstObjectByType<BombController>();
         if (bombController == null)
         {
             bombController = gameObject.AddComponent<BombController>();
             Debug.Log($"[DodgeBombManager] シーンに BombController が無いため '{gameObject.name}' に追加しました(ボム残数を保持)。");
         }
-        if (danmakuManager == null) danmakuManager = FindObjectOfType<DanmakuManager>();
+        if (danmakuManager == null) danmakuManager = FindFirstObjectByType<DanmakuManager>();
 
         if (danmakuManager == null)
         {

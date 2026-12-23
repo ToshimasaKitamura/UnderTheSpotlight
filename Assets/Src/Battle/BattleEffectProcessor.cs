@@ -50,8 +50,8 @@ public class BattleEffectProcessor : MonoBehaviour
     void Awake()
     {
         instance = this;
-        if (sharedHpController == null) sharedHpController = FindObjectOfType<SharedHpController>();
-        if (enemyState == null) enemyState = FindObjectOfType<EnemyRuntimeState>();
+        if (sharedHpController == null) sharedHpController = FindFirstObjectByType<SharedHpController>();
+        if (enemyState == null) enemyState = FindFirstObjectByType<EnemyRuntimeState>();
     }
 
     void OnDestroy()

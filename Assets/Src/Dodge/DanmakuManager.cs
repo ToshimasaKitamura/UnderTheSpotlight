@@ -73,7 +73,7 @@ public class DanmakuManager : MonoBehaviour
     private void ApplyBossHeal(int amount)
     {
         if (amount <= 0) return;
-        if (enemyState == null) enemyState = FindObjectOfType<EnemyRuntimeState>();
+        if (enemyState == null) enemyState = FindFirstObjectByType<EnemyRuntimeState>();
         if (enemyState == null)
         {
             Debug.LogWarning("[DanmakuManager] 回復弾が命中しましたが EnemyRuntimeState が見つからず、ボスを回復できません。");

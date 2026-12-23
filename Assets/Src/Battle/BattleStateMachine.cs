@@ -108,7 +108,7 @@ public class BattleStateMachine : MonoBehaviour
         var deckController = GetComponent<PartyDeckController>();
         if (deckController == null)
         {
-            deckController = FindObjectOfType<PartyDeckController>();
+            deckController = FindFirstObjectByType<PartyDeckController>();
         }
         if (deckController == null)
         {
@@ -141,7 +141,7 @@ public class BattleStateMachine : MonoBehaviour
     /// </summary>
     private void EnsureBattleEffectProcessor()
     {
-        if (FindObjectOfType<BattleEffectProcessor>() != null) return;
+        if (FindFirstObjectByType<BattleEffectProcessor>() != null) return;
 
         var processorGo = new GameObject("BattleEffectProcessor");
         processorGo.transform.SetParent(transform, false);
@@ -153,7 +153,7 @@ public class BattleStateMachine : MonoBehaviour
     /// </summary>
     private void EnsurePartDestroyEffectUI()
     {
-        if (FindObjectOfType<PartDestroyEffectUI>() != null) return;
+        if (FindFirstObjectByType<PartDestroyEffectUI>() != null) return;
 
         var effectGo = new GameObject("PartDestroyEffectUI");
         effectGo.transform.SetParent(transform, false);
@@ -166,7 +166,7 @@ public class BattleStateMachine : MonoBehaviour
     /// </summary>
     private void EnsureGlobalLight2D()
     {
-        if (FindObjectOfType<GlobalLight2DSetup>() != null) return;
+        if (FindFirstObjectByType<GlobalLight2DSetup>() != null) return;
 
         var lightSetupGo = new GameObject("GlobalLight2DSetup");
         lightSetupGo.transform.SetParent(transform, false);
@@ -180,7 +180,7 @@ public class BattleStateMachine : MonoBehaviour
     /// </summary>
     private void EnsureSpriteRendererMaterialFixer()
     {
-        if (FindObjectOfType<SpriteRendererMaterialFixer>() != null) return;
+        if (FindFirstObjectByType<SpriteRendererMaterialFixer>() != null) return;
 
         var fixerGo = new GameObject("SpriteRendererMaterialFixer");
         fixerGo.transform.SetParent(transform, false);
@@ -193,7 +193,7 @@ public class BattleStateMachine : MonoBehaviour
     /// </summary>
     private void EnsureCameraDebugger()
     {
-        if (FindObjectOfType<CameraDebugger>() != null) return;
+        if (FindFirstObjectByType<CameraDebugger>() != null) return;
 
         var debugGo = new GameObject("CameraDebugger");
         debugGo.transform.SetParent(transform, false);
@@ -205,7 +205,7 @@ public class BattleStateMachine : MonoBehaviour
     /// </summary>
     private void EnsureBattleBackground()
     {
-        if (FindObjectOfType<BattleBackgroundView>() != null) return;
+        if (FindFirstObjectByType<BattleBackgroundView>() != null) return;
 
         var bgGo = new GameObject("BattleBackground");
         bgGo.AddComponent<BattleBackgroundView>();
@@ -218,7 +218,7 @@ public class BattleStateMachine : MonoBehaviour
     /// </summary>
     private void EnsureDanmakuFrameView()
     {
-        if (FindObjectOfType<DanmakuFrameView>() != null) return;
+        if (FindFirstObjectByType<DanmakuFrameView>() != null) return;
 
         var frameGo = new GameObject("DanmakuFrame");
         frameGo.AddComponent<DanmakuFrameView>();
@@ -229,7 +229,7 @@ public class BattleStateMachine : MonoBehaviour
     /// </summary>
     private void EnsureSharedHpGaugeUI()
     {
-        if (FindObjectOfType<SharedHpGaugeUI>() != null) return;
+        if (FindFirstObjectByType<SharedHpGaugeUI>() != null) return;
 
         var hpGaugeGo = new GameObject("SharedHpGaugeUI");
         var hpGaugeUI = hpGaugeGo.AddComponent<SharedHpGaugeUI>();
@@ -238,7 +238,7 @@ public class BattleStateMachine : MonoBehaviour
         var hpController = GetComponent<SharedHpController>();
         if (hpController == null)
         {
-            hpController = FindObjectOfType<SharedHpController>();
+            hpController = FindFirstObjectByType<SharedHpController>();
         }
 
         // リフレクションでsourceフィールドを設定
@@ -294,7 +294,7 @@ public class BattleStateMachine : MonoBehaviour
         Debug.Log("[BattleStateMachine] dodgePhase.Exit完了");
 
         // HPバーを非表示（BossIntroフェーズ中は表示しない、DodgePhaseで表示される）
-        var hpGaugeUI = FindObjectOfType<SharedHpGaugeUI>();
+        var hpGaugeUI = FindFirstObjectByType<SharedHpGaugeUI>();
         if (hpGaugeUI != null)
         {
             hpGaugeUI.SetVisible(false);
@@ -326,7 +326,7 @@ public class BattleStateMachine : MonoBehaviour
         Debug.Log($"[BattleStateMachine] 選択パーティを反映: 参加{n}人");
 
         // デッキを選択キャラで初期化
-        var deckController = GetComponent<PartyDeckController>() ?? FindObjectOfType<PartyDeckController>();
+        var deckController = GetComponent<PartyDeckController>() ?? FindFirstObjectByType<PartyDeckController>();
         if (deckController != null) deckController.InitializeFromCharacters(party);
         else Debug.LogError("[BattleStateMachine] PartyDeckController が無く、選択キャラのデッキを初期化できません");
 
@@ -437,7 +437,7 @@ public class BattleStateMachine : MonoBehaviour
         }
 
         // シーン内のすべてのSpriteRendererを検証・デバッグ出力
-        var allSpriteRenderers = FindObjectsOfType<SpriteRenderer>();
+        var allSpriteRenderers = FindObjectsByType<SpriteRenderer>(FindObjectsSortMode.None);
         int missingCount = 0;
         Debug.Log($"[BattleStateMachine] === SpriteRenderer一覧 (計{allSpriteRenderers.Length}個) ===");
         foreach (var sr in allSpriteRenderers)

@@ -13,8 +13,8 @@ public class DodgeHealthManager : MonoBehaviour
 
     public void Initialize(int maxHp)
     {
-        SharedHp = FindObjectOfType<SharedHpController>();
-        HpGauge = FindObjectOfType<SharedHpGaugeUI>();
+        SharedHp = FindFirstObjectByType<SharedHpController>();
+        HpGauge = FindFirstObjectByType<SharedHpGaugeUI>();
 
         if (SharedHp != null)
         {

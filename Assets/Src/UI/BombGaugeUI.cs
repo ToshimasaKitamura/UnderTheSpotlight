@@ -43,7 +43,7 @@ public class BombGaugeUI : MonoBehaviour
 
     void Awake()
     {
-        if (source == null) source = FindObjectOfType<BombController>();
+        if (source == null) source = FindFirstObjectByType<BombController>();
         if (source != null)
         {
             playerCount = source.PlayerCount;

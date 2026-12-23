@@ -107,10 +107,10 @@ public class ActionCommandPhase : MonoBehaviour, IBattlePhase
     void Awake()
     {
         if (stateMachine == null) stateMachine = GetComponentInParent<BattleStateMachine>();
-        if (cardSelectPhase == null) cardSelectPhase = FindObjectOfType<CardSelectPhase>();
-        if (partSelectPhase == null) partSelectPhase = FindObjectOfType<PartSelectPhase>();
-        if (enemyState == null) enemyState = FindObjectOfType<EnemyRuntimeState>();
-        if (effectProcessor == null) effectProcessor = FindObjectOfType<BattleEffectProcessor>();
+        if (cardSelectPhase == null) cardSelectPhase = FindFirstObjectByType<CardSelectPhase>();
+        if (partSelectPhase == null) partSelectPhase = FindFirstObjectByType<PartSelectPhase>();
+        if (enemyState == null) enemyState = FindFirstObjectByType<EnemyRuntimeState>();
+        if (effectProcessor == null) effectProcessor = FindFirstObjectByType<BattleEffectProcessor>();
         ApplyTuning();
     }
 
@@ -141,7 +141,7 @@ public class ActionCommandPhase : MonoBehaviour, IBattlePhase
         enabled = true;
 
         // HPバーを非表示
-        var hpGauge = FindObjectOfType<SharedHpGaugeUI>();
+        var hpGauge = FindFirstObjectByType<SharedHpGaugeUI>();
         if (hpGauge != null) hpGauge.SetVisible(false);
 
         SuccessCount = 0;
@@ -439,7 +439,7 @@ public class ActionCommandPhase : MonoBehaviour, IBattlePhase
     private Transform FindEnemyTransform()
     {
         if (cachedEnemyTf != null) return cachedEnemyTf;
-        var ctrl = FindObjectOfType<EnemyOnFieldController>();
+        var ctrl = FindFirstObjectByType<EnemyOnFieldController>();
         if (ctrl != null) { cachedEnemyTf = ctrl.transform; cachedEnemyHome = cachedEnemyTf.position; return cachedEnemyTf; }
         var byName = GameObject.Find("Boss");
         if (byName != null) { cachedEnemyTf = byName.transform; cachedEnemyHome = cachedEnemyTf.position; return cachedEnemyTf; }

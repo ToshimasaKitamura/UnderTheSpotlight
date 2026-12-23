@@ -39,11 +39,11 @@ public class DodgePhase : MonoBehaviour, IBattlePhase
         if (bombManager == null) bombManager = gameObject.GetComponent<DodgeBombManager>() ?? gameObject.AddComponent<DodgeBombManager>();
 
         if (stateMachine == null) stateMachine = GetComponentInParent<BattleStateMachine>();
-        if (danmakuFrameView == null) danmakuFrameView = FindObjectOfType<DanmakuFrameView>();
-        if (frameUI == null) frameUI = FindObjectOfType<BattleFrameUI>();
-        if (effectProcessor == null) effectProcessor = FindObjectOfType<BattleEffectProcessor>();
-        if (cardSelectPhase == null) cardSelectPhase = FindObjectOfType<CardSelectPhase>();
-        if (actionCommandPhase == null) actionCommandPhase = FindObjectOfType<ActionCommandPhase>();
+        if (danmakuFrameView == null) danmakuFrameView = FindFirstObjectByType<DanmakuFrameView>();
+        if (frameUI == null) frameUI = FindFirstObjectByType<BattleFrameUI>();
+        if (effectProcessor == null) effectProcessor = FindFirstObjectByType<BattleEffectProcessor>();
+        if (cardSelectPhase == null) cardSelectPhase = FindFirstObjectByType<CardSelectPhase>();
+        if (actionCommandPhase == null) actionCommandPhase = FindFirstObjectByType<ActionCommandPhase>();
 
         ApplyTuning();
     }
@@ -166,7 +166,7 @@ public class DodgePhase : MonoBehaviour, IBattlePhase
     {
         // 0. 中央のボス枠(BattleFrameUI.bossFrame)を隠す。弾幕中はボスがフィールド上に出るため、
         //    OMORI風の中央枠が残ると「フィールド内の謎のフレーム」として見えてしまう。
-        if (frameUI == null) frameUI = FindObjectOfType<BattleFrameUI>();
+        if (frameUI == null) frameUI = FindFirstObjectByType<BattleFrameUI>();
         if (frameUI != null)
         {
             if (frameUI.bossFrame != null) frameUI.bossFrame.gameObject.SetActive(false);
@@ -180,7 +180,7 @@ public class DodgePhase : MonoBehaviour, IBattlePhase
         // 2. プレイヤーの縮小+フェード退場に合わせて、四隅の枠も同じ時間で一緒にフェードアウトさせる。
         //    (枠だけ即時に消えると不自然なため、プレイヤーと同期させる)
         //    frameUI は BossIntroPhase が実行時に生成するため Awake で取り逃すことがある → 遅延取得。
-        if (frameUI == null) frameUI = FindObjectOfType<BattleFrameUI>();
+        if (frameUI == null) frameUI = FindFirstObjectByType<BattleFrameUI>();
         Coroutine frameFade = null;
         if (frameUI != null) frameFade = StartCoroutine(frameUI.HideAllyFramesAnimated(visuals.playerExitDuration));
         else Debug.LogWarning("[DodgePhase] BattleFrameUI が見つからず、弾幕中に四隅枠を隠せません。");
@@ -192,7 +192,7 @@ public class DodgePhase : MonoBehaviour, IBattlePhase
         yield return visuals.PlayPlayersSideEntry();
 
         // 3. 敵（弾幕用）の出現
-        var enemyState = FindObjectOfType<EnemyRuntimeState>();
+        var enemyState = FindFirstObjectByType<EnemyRuntimeState>();
         yield return enemyManager.SpawnAndEnter(enemyState);
 
         // 4. 中央フィールド出現
@@ -230,7 +230,7 @@ public class DodgePhase : MonoBehaviour, IBattlePhase
         }
 
         // 味方HPバーは弾幕の舞台(フィールド/枠/自機)が整ってからフェードインで表示する。
-        var hpGauge = FindObjectOfType<SharedHpGaugeUI>();
+        var hpGauge = FindFirstObjectByType<SharedHpGaugeUI>();
         if (hpGauge != null) hpGauge.FadeIn(0.35f);
 
         // 弾のクリップ範囲をフィールド境界に合わせる。これが無いと弾が枠外へ突き抜けてから消える。
@@ -238,7 +238,7 @@ public class DodgePhase : MonoBehaviour, IBattlePhase
         if (fieldSr != null)
         {
             var dm = (enemyManager != null) ? enemyManager.danmakuManager : null;
-            if (dm == null) dm = FindObjectOfType<DanmakuManager>();
+            if (dm == null) dm = FindFirstObjectByType<DanmakuManager>();
             if (dm != null)
             {
                 dm.fieldBounds = fieldSr.bounds;
@@ -267,7 +267,7 @@ public class DodgePhase : MonoBehaviour, IBattlePhase
         // 0-b. 先に自機と弾を消す。
         //    フィールド/枠(danmakuFrameView)を畳む前に撤去しないと、「枠は消えたのに自機・弾だけ残る」ように見えるため。
         var dm = (enemyManager != null) ? enemyManager.danmakuManager : null;
-        if (dm == null) dm = FindObjectOfType<DanmakuManager>();
+        if (dm == null) dm = FindFirstObjectByType<DanmakuManager>();
         if (dm != null) dm.ClearAllBullets();
         if (playerManager != null) playerManager.Cleanup();   // 自機(丸)・照準リング・支援オブジェクトを即撤去
 
@@ -281,7 +281,7 @@ public class DodgePhase : MonoBehaviour, IBattlePhase
         yield return enemyManager.ExitUpward();
 
         // 2. 中央フィールド消失。味方HPゲージも枠が閉じるのに合わせてフェードアウトさせる。
-        var hpGauge = FindObjectOfType<SharedHpGaugeUI>();
+        var hpGauge = FindFirstObjectByType<SharedHpGaugeUI>();
         if (hpGauge != null) hpGauge.FadeOutAndHide(visuals.fieldFadeOutDuration);
         yield return visuals.PlayFieldExit();
 
@@ -386,7 +386,7 @@ public class DodgePhase : MonoBehaviour, IBattlePhase
         SpawnDeathShatter(deathPos, col);
 
         var dm = (enemyManager != null) ? enemyManager.danmakuManager : null;
-        if (dm == null) dm = FindObjectOfType<DanmakuManager>();
+        if (dm == null) dm = FindFirstObjectByType<DanmakuManager>();
         if (dm != null) dm.ClearAllBullets();
 
         Time.timeScale = 1f;

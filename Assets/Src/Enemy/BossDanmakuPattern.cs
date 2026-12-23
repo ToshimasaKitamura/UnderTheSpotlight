@@ -140,7 +140,7 @@ public class BossDanmakuPattern : MonoBehaviour
     public void StartPattern()
     {
         if (routine != null) return;
-        if (danmakuManager == null) danmakuManager = FindObjectOfType<DanmakuManager>();
+        if (danmakuManager == null) danmakuManager = FindFirstObjectByType<DanmakuManager>();
         if (danmakuManager == null)
         {
             Debug.LogWarning("[BossDanmakuPattern] DanmakuManager が見つかりません。");
@@ -158,7 +158,7 @@ public class BossDanmakuPattern : MonoBehaviour
         // 部位破壊効果を適用(単一パターンとフェーズ駆動の両方に効かせる)
         phaseSpeedMul = rampSpeedMul;
         phaseDensityMul = 1f;
-        var state = FindObjectOfType<EnemyRuntimeState>();
+        var state = FindFirstObjectByType<EnemyRuntimeState>();
         if (state != null)
         {
             if (state.HasActiveEffect(PartDestructionEffect.WeakenNextAttack))

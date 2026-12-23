@@ -20,7 +20,7 @@ public class PlayerOnFieldHittable : MonoBehaviour
     private float invulnerableUntil;
 
     // 有効な被弾判定対象の一覧。DanmakuManager(毎フレーム)や BossDanmakuPattern(毎発射)が
-    // シーン全体を FindObjectsOfType で探さずに済むよう、ここで管理する。
+    // シーン全体を検索(FindObjectsByType)せずに済むよう、ここで管理する。
     private static readonly List<PlayerOnFieldHittable> active = new List<PlayerOnFieldHittable>();
     /// <summary>現在有効な被弾判定対象(自機)。</summary>
     public static IReadOnlyList<PlayerOnFieldHittable> Active => active;

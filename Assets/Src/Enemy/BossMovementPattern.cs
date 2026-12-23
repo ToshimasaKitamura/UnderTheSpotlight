@@ -27,7 +27,7 @@ public class BossMovementPattern : MonoBehaviour
         if (routine != null) return;
 
         // 部位破壊効果で移動封印されているか確認
-        var state = FindObjectOfType<EnemyRuntimeState>();
+        var state = FindFirstObjectByType<EnemyRuntimeState>();
         if (state != null && state.HasActiveEffect(PartDestructionEffect.DisableMovement))
         {
             Debug.Log("[BossMovementPattern] DisableMovement 適用: 移動パターン無効");

@@ -23,8 +23,8 @@ public class BattleSceneController : MonoBehaviour
 
     private void Awake()
     {
-        if (stateMachine == null) stateMachine = FindObjectOfType<BattleStateMachine>();
-        if (enemyState == null) enemyState = FindObjectOfType<EnemyRuntimeState>();
+        if (stateMachine == null) stateMachine = FindFirstObjectByType<BattleStateMachine>();
+        if (enemyState == null) enemyState = FindFirstObjectByType<EnemyRuntimeState>();
 
         // バトルステートマシンを CardSelect から開始（Start()より前に設定）
         if (stateMachine != null)

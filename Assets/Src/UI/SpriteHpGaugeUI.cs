@@ -47,7 +47,7 @@ public class SpriteHpGaugeUI : MonoBehaviour
         {
             if (hpController == null)
             {
-                hpController = FindObjectOfType<SharedHpController>();
+                hpController = FindFirstObjectByType<SharedHpController>();
             }
 
             if (hpController != null)

@@ -58,7 +58,7 @@ public class SpriteRendererMaterialFixer : MonoBehaviour
         SpriteRenderer[] renderers = targetRenderers;
         if (renderers == null || renderers.Length == 0)
         {
-            renderers = FindObjectsOfType<SpriteRenderer>();
+            renderers = FindObjectsByType<SpriteRenderer>(FindObjectsSortMode.None);
         }
 
         int fixedCount = 0;
@@ -92,7 +92,7 @@ public class SpriteRendererMaterialFixer : MonoBehaviour
     [ContextMenu("Debug: List All SpriteRenderer Materials")]
     public void DebugListMaterials()
     {
-        var renderers = FindObjectsOfType<SpriteRenderer>();
+        var renderers = FindObjectsByType<SpriteRenderer>(FindObjectsSortMode.None);
         Debug.Log($"[SpriteRendererMaterialFixer] シーン内のSpriteRenderer: {renderers.Length}個");
 
         foreach (var sr in renderers)

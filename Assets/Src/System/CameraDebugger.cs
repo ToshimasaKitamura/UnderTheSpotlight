@@ -63,7 +63,7 @@ public class CameraDebugger : MonoBehaviour
         Debug.Log($"  表示範囲: X[{camPos.x - width/2:F2} ~ {camPos.x + width/2:F2}], Y[{camPos.y - height/2:F2} ~ {camPos.y + height/2:F2}]");
 
         // すべてのSpriteRendererがカメラの表示範囲内にあるか確認
-        var renderers = FindObjectsOfType<SpriteRenderer>();
+        var renderers = FindObjectsByType<SpriteRenderer>(FindObjectsSortMode.None);
         Debug.Log($"[CameraDebugger] === SpriteRenderer位置チェック ({renderers.Length}個) ===");
 
         foreach (var sr in renderers)

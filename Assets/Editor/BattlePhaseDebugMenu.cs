@@ -18,7 +18,7 @@ public static class BattlePhaseDebugMenu
             Debug.LogWarning("[フェーズ移動] Play モード中に実行してください。");
             return;
         }
-        var sm = Object.FindObjectOfType<BattleStateMachine>();
+        var sm = Object.FindFirstObjectByType<BattleStateMachine>();
         if (sm == null)
         {
             Debug.LogWarning("[フェーズ移動] シーンに BattleStateMachine が見つかりません。");
@@ -84,7 +84,7 @@ public static class BattlePhaseDebugMenu
     private static void NextPhase()
     {
         if (!Application.isPlaying) { Debug.LogWarning("[フェーズ移動] Play モード中に実行してください。"); return; }
-        var sm = Object.FindObjectOfType<BattleStateMachine>();
+        var sm = Object.FindFirstObjectByType<BattleStateMachine>();
         if (sm == null) { Debug.LogWarning("[フェーズ移動] BattleStateMachine が見つかりません。"); return; }
         sm.NextState();
         Debug.Log($"[フェーズ移動] 次へ → {sm.CurrentState}");
@@ -94,7 +94,7 @@ public static class BattlePhaseDebugMenu
     private static void LogCurrent()
     {
         if (!Application.isPlaying) { Debug.LogWarning("[フェーズ移動] Play モード中に実行してください。"); return; }
-        var sm = Object.FindObjectOfType<BattleStateMachine>();
+        var sm = Object.FindFirstObjectByType<BattleStateMachine>();
         if (sm == null) { Debug.LogWarning("[フェーズ移動] BattleStateMachine が見つかりません。"); return; }
         Debug.Log($"[フェーズ移動] 現在: {sm.CurrentState}");
     }
