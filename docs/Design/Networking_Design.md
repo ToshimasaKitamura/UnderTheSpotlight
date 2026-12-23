@@ -80,6 +80,11 @@
   （自分の位置はローカル入力を優先＝ジッタ回避）。
 - メッセージ: `UTS_Cur`(client→server) / `UTS_Curs`(server→all)。
 
+## 6b. プロジェクト設定
+
+- **Run In Background = オン**(`ProjectSettings/ProjectSettings.asset` の `runInBackground: 1`)。
+  オフだと、ウィンドウが裏に回った瞬間にゲームの更新が止まり、ホストなら全員の通信が止まって切断される。オンライン対戦では必須。
+
 ## 7. 既知の範囲（今回は未実装＝今後）
 
 - **オンラインの同期出撃**（全員集合→全員同時にステージ遷移）は未実装。今回は
