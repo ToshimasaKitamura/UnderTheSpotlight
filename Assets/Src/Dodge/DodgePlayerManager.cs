@@ -25,7 +25,7 @@ public class DodgePlayerManager : MonoBehaviour
     public PlayerTurnManager TurnManager { get; private set; }
     public PlayerSwitchAnnouncer Announcer { get; private set; }
     public ActivePlayerRing ActivePlayerRing { get; private set; }
-    public DebugMultiPlayerInput DebugInput { get; private set; }
+    public FieldPlayerInput FieldInput { get; private set; }
     private List<GameObject> playerOnFieldInstances = new List<GameObject>();
     private List<PlayerOnFieldHittable> subscribedHittables = new List<PlayerOnFieldHittable>();
 
@@ -55,7 +55,8 @@ public class DodgePlayerManager : MonoBehaviour
         var go = Instantiate(playerOnFieldPrefab, spawnPos, Quaternion.identity);
         go.name = "PlayerOnField";
 
-        DebugInput = go.GetComponent<DebugMultiPlayerInput>() ?? go.AddComponent<DebugMultiPlayerInput>();
+        // 入力部品は PlayerOnFieldController より先に付ける(Controller は Awake で同じオブジェクトの入力部品を探すため)
+        FieldInput = go.GetComponent<FieldPlayerInput>() ?? go.AddComponent<FieldPlayerInput>();
         var controller = go.GetComponent<PlayerOnFieldController>() ?? go.AddComponent<PlayerOnFieldController>();
         controller.movementBounds = bounds;
         controller.enableBounds = enableBounds;
@@ -93,7 +94,7 @@ public class DodgePlayerManager : MonoBehaviour
         TurnManager.ActivePlayerChanged += OnActivePlayerChanged;
         TurnManager.RoundCompleted += OnRoundCompletedInternal;
 
-        if (DebugInput != null) DebugInput.turnSource = TurnManager;
+        if (FieldInput != null) FieldInput.turnSource = TurnManager;
         TurnManager.StartTurns(0);
     }
 

@@ -1,6 +1,5 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 /// <summary>
 /// 弾幕回避フェーズにおけるボム（援護攻撃）の入力と演出を担当。
@@ -17,14 +16,15 @@ public class DodgeBombManager : MonoBehaviour
     public void Tick(int activePlayerIndex)
     {
         if (!EnsureRefs()) return;
-        var kb = Keyboard.current;
-        if (kb == null) return;
 
-        // 数字キー 1〜4 = P1〜P4 のボム(手番中のプレイヤー自身は使えない)。仕様: docs/Design/Bomb_Design.md
-        if (kb.digit1Key.wasPressedThisFrame) TryUseBomb(0, activePlayerIndex);
-        if (kb.digit2Key.wasPressedThisFrame) TryUseBomb(1, activePlayerIndex);
-        if (kb.digit3Key.wasPressedThisFrame) TryUseBomb(2, activePlayerIndex);
-        if (kb.digit4Key.wasPressedThisFrame) TryUseBomb(3, activePlayerIndex);
+        // 手番以外のプレイヤーがボムを使える(手番中の本人は TryUseBomb 側で弾く)。仕様: docs/Design/Bomb_Design.md
+        // - ゲームパッド: そのプレイヤーのパッドの Y(上ボタン)
+        // - キーボード(デバッグ操作): 数字キー 1〜4 = P1〜P4
+        for (int p = 0; p < PlayerInputHub.MaxPlayers; p++)
+        {
+            if (PlayerInputHub.BombPressed(PlayerInputHub.PadOfBattlePlayer(p)) || PlayerInputHub.KeyboardDigitPressed(p))
+                TryUseBomb(p, activePlayerIndex);
+        }
     }
 
     /// <summary>
