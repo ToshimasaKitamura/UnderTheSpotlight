@@ -27,7 +27,7 @@ public class EnemyData : ScriptableObject
     [Header("表示(任意)")]
     [Tooltip("敵アイコン(EnemyOnField 表示用、空でも可)。")]
     public Sprite icon;
-    [Tooltip("バトル/弾幕で使うボススプライト名(Resources/Images/Test の AllChara_N)。空なら既定 AllChara_0。")]
+    [Tooltip("バトル/弾幕で使うボススプライト名(Resources/Images/BossSheet の AllChara_N)。空なら既定 AllChara_0。")]
     public string bossSpriteName;
 
     [Header("弾幕(難易度パラメータ)")]
