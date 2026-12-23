@@ -25,7 +25,7 @@ public class GlobalLight2DSetup : MonoBehaviour
     public void EnsureGlobalLight2D()
     {
         // 既存のLight2Dを検索
-        var existingLights = FindObjectsOfType<Light2D>();
+        var existingLights = FindObjectsByType<Light2D>(FindObjectsSortMode.None);
 
         foreach (var light in existingLights)
         {
@@ -60,7 +60,7 @@ public class GlobalLight2DSetup : MonoBehaviour
     [ContextMenu("Debug: Check Light2D Status")]
     public void DebugCheckLightStatus()
     {
-        var lights = FindObjectsOfType<Light2D>();
+        var lights = FindObjectsByType<Light2D>(FindObjectsSortMode.None);
         Debug.Log($"[GlobalLight2DSetup] シーン内のLight2D: {lights.Length}個");
 
         foreach (var light in lights)

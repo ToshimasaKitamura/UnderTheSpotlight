@@ -118,7 +118,7 @@ public class SceneObjectManager : EditorWindow
         Debug.Log("=== 不要なオブジェクト検出 ===");
 
         // 全SpriteRendererを検出
-        var spriteRenderers = FindObjectsOfType<SpriteRenderer>();
+        var spriteRenderers = FindObjectsByType<SpriteRenderer>(FindObjectsSortMode.None);
         foreach (var sr in spriteRenderers)
         {
             string path = GetGameObjectPath(sr.gameObject);
@@ -126,7 +126,7 @@ public class SceneObjectManager : EditorWindow
         }
 
         // Backgroundという名前のオブジェクトを検出
-        var allObjects = FindObjectsOfType<GameObject>();
+        var allObjects = FindObjectsByType<GameObject>(FindObjectsSortMode.None);
         foreach (var obj in allObjects)
         {
             if (obj.name.ToLower().Contains("background") && obj.GetComponent<BattleBackgroundView>() == null)
@@ -266,7 +266,7 @@ public class SceneObjectManager : EditorWindow
         }
 
         // SpriteHpGaugeUIを削除
-        var spriteHpGauge = FindObjectOfType<SpriteHpGaugeUI>();
+        var spriteHpGauge = FindFirstObjectByType<SpriteHpGaugeUI>();
         if (spriteHpGauge != null)
         {
             DestroyImmediate(spriteHpGauge.gameObject);
@@ -275,7 +275,7 @@ public class SceneObjectManager : EditorWindow
         }
 
         // BattleBackgroundViewをSpriteモードに変更（OnGUIはSpriteRendererより手前に描画されるため）
-        var battleBg = FindObjectOfType<BattleBackgroundView>();
+        var battleBg = FindFirstObjectByType<BattleBackgroundView>();
         if (battleBg != null && battleBg.useOnGUI)
         {
             battleBg.useOnGUI = false;
@@ -308,7 +308,7 @@ public class SceneObjectManager : EditorWindow
         var toDelete = new System.Collections.Generic.List<GameObject>();
 
         // SpriteHpGaugeUIを削除（OnGUI版を使用）
-        var spriteHpGauge = FindObjectOfType<SpriteHpGaugeUI>();
+        var spriteHpGauge = FindFirstObjectByType<SpriteHpGaugeUI>();
         if (spriteHpGauge != null) toDelete.Add(spriteHpGauge.gameObject);
 
         // Squareオブジェクトを削除
@@ -316,7 +316,7 @@ public class SceneObjectManager : EditorWindow
         if (squareObj != null) toDelete.Add(squareObj);
 
         // 単独のBackgroundオブジェクトを削除
-        var allObjects = FindObjectsOfType<GameObject>();
+        var allObjects = FindObjectsByType<GameObject>(FindObjectsSortMode.None);
         foreach (var obj in allObjects)
         {
             if (obj.name == "Background" && obj.GetComponent<BattleBackgroundView>() == null)
@@ -336,14 +336,14 @@ public class SceneObjectManager : EditorWindow
         }
 
         // 2. BattleManagerがなければ作成
-        var battleManager = FindObjectOfType<BattleStateMachine>();
+        var battleManager = FindFirstObjectByType<BattleStateMachine>();
         if (battleManager == null)
         {
             CreateBattleManager();
         }
 
         // 3. BattleBackgroundViewをSpriteモードに設定（OnGUIはSpriteRendererより手前に描画されるため）
-        var battleBg = FindObjectOfType<BattleBackgroundView>();
+        var battleBg = FindFirstObjectByType<BattleBackgroundView>();
         if (battleBg != null)
         {
             battleBg.useOnGUI = false;
@@ -371,7 +371,7 @@ public class SceneObjectManager : EditorWindow
         GUILayout.BeginVertical(EditorStyles.helpBox);
         GUILayout.Label($"{displayName} ({objectName})", EditorStyles.boldLabel);
 
-        var obj = FindObjectOfType<T>();
+        var obj = FindFirstObjectByType<T>();
         bool exists = obj != null;
 
         if (exists)
@@ -413,7 +413,7 @@ public class SceneObjectManager : EditorWindow
         GUILayout.BeginVertical(EditorStyles.helpBox);
         GUILayout.Label("BattleManager", EditorStyles.boldLabel);
 
-        var battleManager = FindObjectOfType<BattleStateMachine>();
+        var battleManager = FindFirstObjectByType<BattleStateMachine>();
         bool exists = battleManager != null;
 
         if (exists)
@@ -470,7 +470,7 @@ public class SceneObjectManager : EditorWindow
         var hpGaugeUI = hpGaugeGo.AddComponent<SharedHpGaugeUI>();
 
         // SharedHpControllerを探してアサイン
-        var hpController = FindObjectOfType<SharedHpController>();
+        var hpController = FindFirstObjectByType<SharedHpController>();
         if (hpController != null)
         {
             var sourceField = typeof(SharedHpGaugeUI).GetField("source",
@@ -492,7 +492,7 @@ public class SceneObjectManager : EditorWindow
         var hpGaugeUI = hpGaugeGo.AddComponent<SpriteHpGaugeUI>();
 
         // SharedHpControllerを探してアサイン
-        var hpController = FindObjectOfType<SharedHpController>();
+        var hpController = FindFirstObjectByType<SharedHpController>();
         if (hpController != null)
         {
             var controllerField = typeof(SpriteHpGaugeUI).GetField("hpController",

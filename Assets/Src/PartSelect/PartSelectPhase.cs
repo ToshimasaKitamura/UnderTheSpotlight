@@ -57,9 +57,9 @@ public class PartSelectPhase : MonoBehaviour, IBattlePhase
     void Awake()
     {
         if (stateMachine == null) stateMachine = GetComponentInParent<BattleStateMachine>();
-        if (cardSelectPhase == null) cardSelectPhase = FindObjectOfType<CardSelectPhase>();
-        if (enemyState == null) enemyState = FindObjectOfType<EnemyRuntimeState>();
-        if (dodgePhase == null) dodgePhase = FindObjectOfType<DodgePhase>();
+        if (cardSelectPhase == null) cardSelectPhase = FindFirstObjectByType<CardSelectPhase>();
+        if (enemyState == null) enemyState = FindFirstObjectByType<EnemyRuntimeState>();
+        if (dodgePhase == null) dodgePhase = FindFirstObjectByType<DodgePhase>();
         if (enemyTransform == null)
         {
             var go = GameObject.Find("Enemy");
@@ -88,7 +88,7 @@ public class PartSelectPhase : MonoBehaviour, IBattlePhase
         enabled = true;
 
         // HPバーを非表示
-        var hpGauge = FindObjectOfType<SharedHpGaugeUI>();
+        var hpGauge = FindFirstObjectByType<SharedHpGaugeUI>();
         if (hpGauge != null) hpGauge.SetVisible(false);
 
         int n = Mathf.Max(1, playerCount);

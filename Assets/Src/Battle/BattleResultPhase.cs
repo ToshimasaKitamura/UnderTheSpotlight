@@ -54,10 +54,10 @@ public class BattleResultPhase : MonoBehaviour, IBattlePhase
     void Awake()
     {
         if (stateMachine == null) stateMachine = GetComponentInParent<BattleStateMachine>();
-        if (actionCommandPhase == null) actionCommandPhase = FindObjectOfType<ActionCommandPhase>();
-        if (cardSelectPhase == null) cardSelectPhase = FindObjectOfType<CardSelectPhase>();
-        if (enemyState == null) enemyState = FindObjectOfType<EnemyRuntimeState>();
-        if (sharedHpController == null) sharedHpController = FindObjectOfType<SharedHpController>();
+        if (actionCommandPhase == null) actionCommandPhase = FindFirstObjectByType<ActionCommandPhase>();
+        if (cardSelectPhase == null) cardSelectPhase = FindFirstObjectByType<CardSelectPhase>();
+        if (enemyState == null) enemyState = FindFirstObjectByType<EnemyRuntimeState>();
+        if (sharedHpController == null) sharedHpController = FindFirstObjectByType<SharedHpController>();
     }
 
     void Start() { enabled = false; }
@@ -72,7 +72,7 @@ public class BattleResultPhase : MonoBehaviour, IBattlePhase
         messageAlpha = 1f;
 
         // HPバーを非表示
-        var hpGauge = FindObjectOfType<SharedHpGaugeUI>();
+        var hpGauge = FindFirstObjectByType<SharedHpGaugeUI>();
         if (hpGauge != null) hpGauge.SetVisible(false);
 
         // IMGUIヘルパーを追加
@@ -246,7 +246,7 @@ public class BattleResultPhase : MonoBehaviour, IBattlePhase
                 UpdateFieldBossVisual(run.CurrentBoss);
 
                 // 次ボスの登場演出(画面外上部から降下＋着地で画面振動)
-                var intro = FindObjectOfType<BossIntroPhase>();
+                var intro = FindFirstObjectByType<BossIntroPhase>();
                 if (intro != null)
                 {
                     currentMessage = "";
@@ -272,7 +272,7 @@ public class BattleResultPhase : MonoBehaviour, IBattlePhase
         GameObject enemyGo = GameObject.Find("Enemy");
         if (enemyGo == null)
         {
-            var e = FindObjectOfType<EnemyOnFieldController>();
+            var e = FindFirstObjectByType<EnemyOnFieldController>();
             if (e != null) enemyGo = e.gameObject;
         }
         cachedBossGo = enemyGo;   // 非アクティブ化後も参照できるよう保持
@@ -349,7 +349,7 @@ public class BattleResultPhase : MonoBehaviour, IBattlePhase
         if (enemyGo == null) enemyGo = GameObject.Find("Enemy");
         if (enemyGo == null)
         {
-            var e = FindObjectOfType<EnemyOnFieldController>();
+            var e = FindFirstObjectByType<EnemyOnFieldController>();
             if (e != null) enemyGo = e.gameObject;
         }
         if (enemyGo == null)

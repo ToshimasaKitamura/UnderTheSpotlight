@@ -44,7 +44,7 @@ public class SharedHpGaugeUI : MonoBehaviour
 
     void Awake()
     {
-        if (source == null) source = FindObjectOfType<SharedHpController>();
+        if (source == null) source = FindFirstObjectByType<SharedHpController>();
         if (source != null)
         {
             source.OnChanged += HandleChanged;

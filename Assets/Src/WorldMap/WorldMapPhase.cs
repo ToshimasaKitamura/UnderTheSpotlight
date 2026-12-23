@@ -31,9 +31,9 @@ public class WorldMapPhase : MonoBehaviour, IBattlePhase
     {
         if (stateMachine == null) stateMachine = GetComponentInParent<BattleStateMachine>();
         runProgress = RunProgress.Instance;
-        if (enemyState == null) enemyState = FindObjectOfType<EnemyRuntimeState>();
-        if (hpGaugeUI == null) hpGaugeUI = FindObjectOfType<SharedHpGaugeUI>();
-        if (bombGaugeUI == null) bombGaugeUI = FindObjectOfType<BombGaugeUI>();
+        if (enemyState == null) enemyState = FindFirstObjectByType<EnemyRuntimeState>();
+        if (hpGaugeUI == null) hpGaugeUI = FindFirstObjectByType<SharedHpGaugeUI>();
+        if (bombGaugeUI == null) bombGaugeUI = FindFirstObjectByType<BombGaugeUI>();
     }
 
     void Start() { enabled = false; }

@@ -92,7 +92,7 @@ public class CardSelectStage : MonoBehaviour
         }
 
         if (targetCamera == null) targetCamera = Camera.main;
-        if (targetCamera == null) targetCamera = FindObjectOfType<Camera>();
+        if (targetCamera == null) targetCamera = FindFirstObjectByType<Camera>();
         if (targetCamera != null && !camSaved)
         {
             camHomePos = targetCamera.transform.position;

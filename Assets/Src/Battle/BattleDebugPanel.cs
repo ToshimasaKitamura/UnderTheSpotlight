@@ -46,7 +46,7 @@ public class BattleDebugPanel : MonoBehaviour
         var kb = Keyboard.current;
         if (kb != null && kb.dKey.wasPressedThisFrame) visible = !visible;
 
-        sm = FindObjectOfType<BattleStateMachine>();
+        sm = FindFirstObjectByType<BattleStateMachine>();
         if (sm == null)
         {
             inBattle = false;
@@ -64,10 +64,10 @@ public class BattleDebugPanel : MonoBehaviour
         lastState = st;
         hasLastState = true;
 
-        sharedHp = FindObjectOfType<SharedHpController>();
-        enemyState = FindObjectOfType<EnemyRuntimeState>();
-        cardSelect = FindObjectOfType<CardSelectPhase>();
-        actionCommand = FindObjectOfType<ActionCommandPhase>();
+        sharedHp = FindFirstObjectByType<SharedHpController>();
+        enemyState = FindFirstObjectByType<EnemyRuntimeState>();
+        cardSelect = FindFirstObjectByType<CardSelectPhase>();
+        actionCommand = FindFirstObjectByType<ActionCommandPhase>();
     }
 
     private void OnGUI()

@@ -47,7 +47,7 @@ public class PartDestroyEffectUI : MonoBehaviour
     void Start()
     {
         // EnemyRuntimeState のイベントを購読
-        var enemyState = FindObjectOfType<EnemyRuntimeState>();
+        var enemyState = FindFirstObjectByType<EnemyRuntimeState>();
         if (enemyState != null)
         {
             enemyState.OnPartDestroyed += OnPartDestroyed;

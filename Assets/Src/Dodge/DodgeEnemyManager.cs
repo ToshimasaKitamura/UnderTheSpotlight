@@ -64,7 +64,7 @@ public class DodgeEnemyManager : MonoBehaviour
 
     private void StartPatterns(EnemyRuntimeState enemyState)
     {
-        if (danmakuManager == null) danmakuManager = FindObjectOfType<DanmakuManager>();
+        if (danmakuManager == null) danmakuManager = FindFirstObjectByType<DanmakuManager>();
         if (danmakuManager == null)
         {
             Debug.LogError("[DodgeEnemyManager] DanmakuManager がシーンにありません。DanmakuManager を配置し、bulletPrefab を設定してください。弾幕を開始できません。");

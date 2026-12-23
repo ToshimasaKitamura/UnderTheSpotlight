@@ -34,8 +34,8 @@ public class EnemyHpGaugeBinder : MonoBehaviour
         if ((state == null || frameUI == null) && Time.unscaledTime >= nextSearchTime)
         {
             nextSearchTime = Time.unscaledTime + SearchInterval;
-            if (state == null) state = FindObjectOfType<EnemyRuntimeState>();
-            if (frameUI == null) frameUI = FindObjectOfType<BattleFrameUI>();
+            if (state == null) state = FindFirstObjectByType<EnemyRuntimeState>();
+            if (frameUI == null) frameUI = FindFirstObjectByType<BattleFrameUI>();
         }
         if (state == null || frameUI == null)
         {

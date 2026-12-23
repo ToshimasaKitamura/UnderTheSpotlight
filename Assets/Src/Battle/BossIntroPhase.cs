@@ -92,7 +92,7 @@ public class BossIntroPhase : MonoBehaviour, IBattlePhase
     /// </summary>
     private void CreateFrameUI()
     {
-        frameUI = FindObjectOfType<BattleFrameUI>();
+        frameUI = FindFirstObjectByType<BattleFrameUI>();
         if (frameUI == null)
         {
             GameObject frameUIObj = new GameObject("BattleFrameUI");
@@ -236,7 +236,7 @@ public class BossIntroPhase : MonoBehaviour, IBattlePhase
     private EnemyOnFieldController FindOrCreateBoss()
     {
         // 既存のEnemyOnFieldControllerまたはEnemyタグのオブジェクトを探す
-        EnemyOnFieldController controller = FindObjectOfType<EnemyOnFieldController>();
+        EnemyOnFieldController controller = FindFirstObjectByType<EnemyOnFieldController>();
         GameObject bossObj = null;
 
         if (controller != null)
@@ -298,7 +298,7 @@ public class BossIntroPhase : MonoBehaviour, IBattlePhase
         }
 
         // EnemyOnFieldSpawnerがあればそれを使う
-        var spawner = FindObjectOfType<EnemyOnFieldSpawner>();
+        var spawner = FindFirstObjectByType<EnemyOnFieldSpawner>();
         if (spawner != null && spawner.enemyOnFieldPrefab != null)
         {
             var go = Instantiate(spawner.enemyOnFieldPrefab);
@@ -370,7 +370,7 @@ public class BossIntroPhase : MonoBehaviour, IBattlePhase
         if (run != null) data = run.CurrentBoss;
         if (data == null)
         {
-            var state = FindObjectOfType<EnemyRuntimeState>();
+            var state = FindFirstObjectByType<EnemyRuntimeState>();
             if (state != null) data = state.enemyData;
         }
 
@@ -420,7 +420,7 @@ public class BossIntroPhase : MonoBehaviour, IBattlePhase
     {
         if (bossController == null)
         {
-            var e = FindObjectOfType<EnemyOnFieldController>();
+            var e = FindFirstObjectByType<EnemyOnFieldController>();
             if (e != null) bossController = e;
         }
         if (bossController == null || frameUI == null || mainCamera == null)
@@ -492,8 +492,8 @@ public class BossIntroPhase : MonoBehaviour, IBattlePhase
     public IEnumerator PlayBossReentry()
     {
         if (mainCamera == null) mainCamera = Camera.main;
-        if (frameUI == null) frameUI = FindObjectOfType<BattleFrameUI>();
-        if (bossController == null) bossController = FindObjectOfType<EnemyOnFieldController>();
+        if (frameUI == null) frameUI = FindFirstObjectByType<BattleFrameUI>();
+        if (bossController == null) bossController = FindFirstObjectByType<EnemyOnFieldController>();
         if (mainCamera != null) originalCameraPosition = mainCamera.transform.position;
         yield return BossDescendAndShake();
     }

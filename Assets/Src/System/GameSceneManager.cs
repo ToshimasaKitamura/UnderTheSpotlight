@@ -19,7 +19,7 @@ public class GameSceneManager : MonoBehaviour
         {
             if (_instance == null)
             {
-                _instance = FindObjectOfType<GameSceneManager>();
+                _instance = FindFirstObjectByType<GameSceneManager>();
                 if (_instance == null)
                 {
                     var go = new GameObject("GameSceneManager");
