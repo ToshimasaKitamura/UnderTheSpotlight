@@ -25,8 +25,6 @@ public class WorldMapPhase : MonoBehaviour, IBattlePhase
     [Tooltip("使用する WorldMapData。runProgress.worldMap が未設定の場合のフォールバック。")]
     public WorldMapData worldMap;
 
-    public bool BlocksDebugAdvance => true;
-
     private WorldMapView view;
 
     void Awake()

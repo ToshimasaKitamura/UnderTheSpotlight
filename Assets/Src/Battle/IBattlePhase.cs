@@ -18,10 +18,4 @@ public interface IBattlePhase
     /// 毎フレーム呼ばれる更新処理。MonoBehaviour.Update と同様の用途で使う。
     /// </summary>
     void Tick();
-
-    /// <summary>
-    /// true の間、BattleStateMachine のデバッグ Enter による自動遷移を抑止する。
-    /// フェーズが Enter キーを自前で消費する/独自に遷移を管理する場合に true。
-    /// </summary>
-    bool BlocksDebugAdvance { get; }
 }

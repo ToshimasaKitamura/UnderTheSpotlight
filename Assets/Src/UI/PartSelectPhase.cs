@@ -49,8 +49,6 @@ public class PartSelectPhase : MonoBehaviour, IBattlePhase
         targetPartIds = targets;
     }
 
-    public bool BlocksDebugAdvance => true;
-
     private string[] targetPartIds;
     private int activePlayer;
     private List<EnemyPart> currentParts;
