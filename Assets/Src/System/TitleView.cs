@@ -105,7 +105,8 @@ public class TitleView : MonoBehaviour
         boxTexture = PixelFontRenderer.CreatePixelBox(400, 200, boxFill, GameColorScheme.Main, pixelScale);
 
         // バージョン
-        versionTexture = PixelFontRenderer.RenderText("V0.1.0", GameColorScheme.TextMuted, pixelScale - 1);
+        // バージョンは Project Settings > Player > Version(Application.version)が正。ここに直書きしない
+        versionTexture = PixelFontRenderer.RenderText($"V{Application.version}", GameColorScheme.TextMuted, pixelScale - 1);
 
         // 操作説明
         controlHintTexture = PixelFontRenderer.RenderText(
