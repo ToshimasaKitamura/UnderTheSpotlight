@@ -76,7 +76,7 @@ public class DodgeEnemyManager : MonoBehaviour
 
         // 弾幕パラメータを現在のボス(EnemyData)から確定し、連戦の進行ランプを適用する。
         var data = enemyState != null ? enemyState.enemyData : null;
-        var run = FindObjectOfType<RunProgress>();
+        var run = RunProgress.Instance;
         int bossIndex = run != null ? run.currentBossIndex : 0;
         float spRamp = tuning != null ? tuning.danmakuSpeedRampPerBoss : 0f;
         float dnRamp = tuning != null ? tuning.danmakuDensityRampPerBoss : 0f;

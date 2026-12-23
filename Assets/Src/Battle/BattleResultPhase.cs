@@ -223,7 +223,7 @@ public class BattleResultPhase : MonoBehaviour, IBattlePhase
 
     private IEnumerator HandleBossDefeatedRoutine()
     {
-        var run = FindObjectOfType<RunProgress>();
+        var run = RunProgress.Instance;
         if (run != null)
         {
             run.OnBossDefeated();

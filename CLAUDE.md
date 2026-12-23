@@ -105,6 +105,9 @@ Check 合格かつ Act 完了で初めて「完了」。
 ### 時間(timeScale / fixedDeltaTime)
 - `Time.timeScale` と `Time.fixedDeltaTime` はシーンを跨いで残るグローバル値。演出で変えたら、正常終了・`Exit`・`OnDestroy` のすべてで元に戻す(シーン直接切替では `Exit` が呼ばれない)
 
+### シーンを跨ぐデータ
+- シーンを跨いで残すデータ(進行・選択結果など)を、シーン内のコンポーネントに持たせない(シーン切替で破棄される)。常駐の1つ(`GameSceneManager.Instance` / `RunProgress.Instance`)に置き、`FindObjectOfType` ではなく `Instance` で取る
+
 ### シリアライズ
 - `[SerializeField]` の既定値をコードで変えても、既にシーン/プレハブに保存済みのインスタンスには反映されない
 - コード変更を必ず効かせたい調整値は、非シリアライズの private フィールドにする

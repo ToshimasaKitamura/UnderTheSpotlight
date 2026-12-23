@@ -14,7 +14,7 @@ public class WorldMapPhase : MonoBehaviour, IBattlePhase
 {
     [Header("依存(未設定なら自動探索)")]
     [SerializeField] private BattleStateMachine stateMachine;
-    [SerializeField] private RunProgress runProgress;
+    private RunProgress runProgress; // 常駐の RunProgress.Instance(Awake で取得)
     [SerializeField] private EnemyRuntimeState enemyState;
     [Tooltip("マップ中に非表示にする戦闘 HUD: HP ゲージ。未設定なら自動探索。")]
     [SerializeField] private SharedHpGaugeUI hpGaugeUI;
@@ -32,7 +32,7 @@ public class WorldMapPhase : MonoBehaviour, IBattlePhase
     void Awake()
     {
         if (stateMachine == null) stateMachine = GetComponentInParent<BattleStateMachine>();
-        if (runProgress == null) runProgress = FindObjectOfType<RunProgress>();
+        runProgress = RunProgress.Instance;
         if (enemyState == null) enemyState = FindObjectOfType<EnemyRuntimeState>();
         if (hpGaugeUI == null) hpGaugeUI = FindObjectOfType<SharedHpGaugeUI>();
         if (bombGaugeUI == null) bombGaugeUI = FindObjectOfType<BombGaugeUI>();

@@ -693,7 +693,6 @@ GameObject:
   - component: {fileID: 813878656}
   - component: {fileID: 813878655}
   - component: {fileID: 813878654}
-  - component: {fileID: 813878653}
   m_Layer: 0
   m_Name: BattleManager
   m_TagString: Untagged
@@ -701,26 +700,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &813878653
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 813878652}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 28e2c19b56f3d45e8b7ddd53a007977f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RunProgress
-  worldMap: {fileID: 0}
-  currentStage: {fileID: 0}
-  currentBossIndex: 0
-  accumulatedExp: 0
-  accumulatedBombs: 0
-  clearedStageIds: []
-  noDamageThisStage: 1
-  bombsUsedThisStage: 0
 --- !u!114 &813878654
 MonoBehaviour:
   m_ObjectHideFlags: 0

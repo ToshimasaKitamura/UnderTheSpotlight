@@ -12,9 +12,8 @@ public class WorldMapSceneController : MonoBehaviour
     [Tooltip("表示するワールドマップデータ")]
     [SerializeField] private WorldMapData worldMap;
 
-    [Header("ゲーム進行")]
-    [Tooltip("ゲーム進行状態。シーン間で共有される")]
-    [SerializeField] private RunProgress runProgress;
+    // ゲーム進行状態(クリア記録・累積報酬)。シーンを跨いで残る常駐の1つを使う
+    private RunProgress runProgress;
 
     private WorldMapView view;
 
@@ -51,11 +50,8 @@ public class WorldMapSceneController : MonoBehaviour
             go.AddComponent<GameSceneManager>();
         }
 
-        // RunProgress がなければシーン内から探すか生成
-        if (runProgress == null)
-        {
-            runProgress = FindObjectOfType<RunProgress>();
-        }
+        runProgress = RunProgress.Instance;
+        runProgress.EndStage(); // マップに戻った=ステージ離脱。前のステージの「連戦の何体目か」を残さない
 
         var map = (runProgress != null && runProgress.worldMap != null) ? runProgress.worldMap : worldMap;
         if (map == null)
@@ -345,10 +341,7 @@ public class WorldMapSceneController : MonoBehaviour
         Debug.Log($"[WorldMapSceneController] ステージ選択: {stage.displayName}");
 
         // RunProgress に記録
-        if (runProgress != null)
-        {
-            runProgress.BeginStage(stage);
-        }
+        runProgress.BeginStage(stage);
 
         // 選択されたステージをGameSceneManagerに保存
         if (GameSceneManager.Instance != null)
