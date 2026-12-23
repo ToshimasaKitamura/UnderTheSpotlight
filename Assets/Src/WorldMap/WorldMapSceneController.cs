@@ -28,8 +28,7 @@ public class WorldMapSceneController : MonoBehaviour
 
     private Vector2[] cursorPos = new Vector2[MaxPlayers];
     private bool[] joined = new bool[MaxPlayers];
-    // オフラインのローカル参加: 各スロットに割り当てたゲームパッド(スロット0=P1はキーボード操作なので未使用)
-    private readonly Gamepad[] slotPad = new Gamepad[MaxPlayers];
+    // どのゲームパッドがどの席(P1〜P4)かは PlayerInputHub が持つ(キャラ選択・バトルへ引き継ぐため)
     private bool wasNetActive; // 前フレームでオンライン・ロビーが稼働していたか
     // オフラインはホットシート(P1がナビ)なのでカーソルはP1のみ描画する
     private static readonly bool[] LeaderOnlyCursorMask = { true, false, false, false };
@@ -74,9 +73,10 @@ public class WorldMapSceneController : MonoBehaviour
         gatherTimer = 0f;
         launching = false;
 
-        // 前回の募集情報をクリア(このシーンで募集し直す)
+        // 前回の募集情報をクリア(このシーンで募集し直す)。パッドの割り当ても募集と一緒にやり直す
         if (GameSceneManager.Instance != null)
             System.Array.Clear(GameSceneManager.Instance.joinedPlayers, 0, 4);
+        PlayerInputHub.ClearAllPads();
 
         // オンライン・ロビー UI(NET アイコン)を用意
         if (netPanel == null)
@@ -163,9 +163,12 @@ public class WorldMapSceneController : MonoBehaviour
     }
 
     /// <summary>
-    /// オフラインのローカル参加管理。未参加のゲームパッドが A(南ボタン)を押すと次の空きスロット(P2〜P4)に参加、
-    /// B(東ボタン)で取消(P1=スロット0 は常時参加で取消不可)。ホットシートのため追加プレイヤーのカーソルは
-    /// リーダー(P1)に追従させ、集合判定はリーダーの位置で成立させる。
+    /// オフラインのローカル参加管理。まだ席の無いゲームパッドが A(南ボタン)を押すと席に座る。
+    /// - 最初のパッドは **P1 のパッド**になる(P1 は常時参加。キーボードでも引き続き操作できる)
+    /// - 2台目以降は次の空き席(P2〜P4)に参加する
+    /// - B(東ボタン)で席を立つ。P2〜P4 は参加取消、P1 はパッドの割り当てだけ外れる(P1 は常時参加)
+    /// 割り当ては PlayerInputHub が保持し、キャラ選択・バトルへ引き継がれる。
+    /// ホットシートのため追加プレイヤーのカーソルはリーダー(P1)に追従させ、集合判定はリーダーの位置で成立させる。
     /// </summary>
     private void HandleOfflineLocalJoin()
     {
@@ -173,28 +176,28 @@ public class WorldMapSceneController : MonoBehaviour
         for (int i = 0; i < pads.Count; i++)
         {
             var pad = pads[i];
-            int slot = SlotOfPad(pad);
+            int slot = PlayerInputHub.SlotOfPad(pad);
             if (pad.buttonSouth.wasPressedThisFrame && slot < 0)
             {
-                int free = NextFreeSlot();
-                if (free >= 1) { joined[free] = true; slotPad[free] = pad; }
+                if (PlayerInputHub.PadOfSlot(0) == null)
+                {
+                    PlayerInputHub.AssignPad(0, pad);
+                }
+                else
+                {
+                    int free = NextFreeSlot();
+                    if (free >= 1) { joined[free] = true; PlayerInputHub.AssignPad(free, pad); }
+                }
             }
-            else if (pad.buttonEast.wasPressedThisFrame && slot >= 1)
+            else if (pad.buttonEast.wasPressedThisFrame && slot >= 0)
             {
-                joined[slot] = false;
-                slotPad[slot] = null;
+                PlayerInputHub.ClearPad(slot);
+                if (slot >= 1) joined[slot] = false;
             }
         }
         // 追加プレイヤーのカーソルはリーダー(P1)に追従させ、集合判定(全員が同一ノード)を成立させる
         for (int p = 1; p < MaxPlayers; p++)
             if (joined[p]) cursorPos[p] = cursorPos[0];
-    }
-
-    /// <summary>ゲームパッドが割り当てられている参加スロット(1〜3)。未割当は -1。</summary>
-    private int SlotOfPad(Gamepad pad)
-    {
-        for (int s = 1; s < MaxPlayers; s++) if (slotPad[s] == pad) return s;
-        return -1;
     }
 
     /// <summary>空いている追加スロット(1〜3)。満席は -1。</summary>
@@ -225,11 +228,12 @@ public class WorldMapSceneController : MonoBehaviour
 
     /// <summary>
     /// オンライン・ロビーを抜けた(退出/切断)ときに、募集枠をオフラインの1人(P1)に戻す。
-    /// ネットの参加者はゲームパッドの割当(slotPad)を持たないため、残すとBボタンで外せず、そのままの人数で出撃してしまう。
+    /// ネットの参加者はゲームパッドの割り当てを持たないため、残すとBボタンで外せず、そのままの人数で出撃してしまう。
     /// </summary>
     private void ResetToOfflineSolo()
     {
-        for (int p = 0; p < MaxPlayers; p++) { joined[p] = (p == 0); slotPad[p] = null; }
+        for (int p = 0; p < MaxPlayers; p++) joined[p] = (p == 0);
+        PlayerInputHub.ClearAllPads();
         activePlayer = 0;
         if (GameSceneManager.Instance != null)
             for (int i = 0; i < GameSceneManager.Instance.joinedPlayers.Length; i++)

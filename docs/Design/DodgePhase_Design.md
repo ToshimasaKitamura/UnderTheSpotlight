@@ -85,8 +85,7 @@
 | Class | 責務 |
 |---|---|
 | `IPlayerOnFieldInput` | 入力ソース抽象。`Vector2 ReadMovement()` |
-| `KeyboardPlayerOnFieldInput` | キーボード入力（playerIndex 指定）— 現状未使用 |
-| `DebugMultiPlayerInput` | デバッグ用：1〜4 を押すとそのプレイヤー入力。`turnSource.CurrentActivePlayer` と一致時のみ通す |
+| `FieldPlayerInput` | 自機の入力。手番プレイヤーのパッド＋キーボードのデバッグ操作(数字キー+WASD)。読み取りは `PlayerInputHub` 経由([Input_Design.md](Input_Design.md)) |
 | `PlayerOnFieldController` | `IPlayerOnFieldInput` から取得した入力で移動。`movementBounds` でクランプ |
 | `PlayerOnFieldHittable` | 被弾判定。`Hit` イベント発火、`invulnerabilityDuration` 中は再発火しない |
 
@@ -156,21 +155,22 @@ PlayerTurnManager (timer)
 
 ### 入力ゲーティング
 ```
-DebugMultiPlayerInput.ReadMovement
-  ↓ digit_X が押されている?
-  ↓ X == turnSource.CurrentActivePlayer?
-  ↓ Yes → WASD+矢印を返す
-  ↓ No → Vector2.zero
+FieldPlayerInput.ReadMovement
+  ↓ 手番プレイヤー = turnSource.CurrentActivePlayer
+  ↓ そのプレイヤーのパッド(左スティック/十字キー)
+  ↓ ＋ 手番プレイヤーの数字キーを押している間だけ WASD+矢印
 PlayerOnFieldController (Update)
   ↓ 移動 + bounds クランプ
 ```
 
 ---
 
-## 6. デバッグ操作
+## 6. 操作
 
-| キー | 動作 |
-|---|---|
+パッド・キーボードの割り当ては正典 [Input_Design.md](Input_Design.md) を参照。
+弾幕では、手番のプレイヤーだけが自機を動かせる(手番以外の入力は無視)。
+
+---|---|
 | `1 + WASD/矢印` | P1 として自機を操作（P1 のターン中のみ有効） |
 | `2` 〜 `4` | 同上、各プレイヤー |
 | `Enter` | フェーズを次に進める（BattleStateMachine） |
@@ -236,8 +236,7 @@ Assets/Src/
 ├── EnemyOnFieldController.cs
 ├── EnemyOnFieldSpawner.cs     ← 未使用（旧実装）
 ├── IPlayerOnFieldInput.cs
-├── KeyboardPlayerOnFieldInput.cs
-├── DebugMultiPlayerInput.cs
+├── FieldPlayerInput.cs
 ├── PlayerOnFieldController.cs
 ├── PlayerOnFieldHittable.cs
 ├── PlayerTurnManager.cs
