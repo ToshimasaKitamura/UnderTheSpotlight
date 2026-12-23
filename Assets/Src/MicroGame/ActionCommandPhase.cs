@@ -74,8 +74,6 @@ public class ActionCommandPhase : MonoBehaviour, IBattlePhase
     /// <summary>各プレイヤーがこのACで与えた累計ダメージ(デバッグ表示用)。</summary>
     public IReadOnlyList<int> PerPlayerDamage => perPlayerDamage;
 
-    public bool BlocksDebugAdvance => true; // 自前で入力処理&遷移するためデバッグEnter抑止
-
     private Coroutine routine;
     private GameObject uiHost;
     private RectTransform microRoot;

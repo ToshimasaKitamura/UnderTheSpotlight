@@ -75,8 +75,6 @@ public class BossIntroPhase : MonoBehaviour, IBattlePhase
     private Vector3[] playerOriginalScales;
     private BattleFrameUI frameUI;
 
-    public bool BlocksDebugAdvance => true;
-
     private void Awake()
     {
         if (stateMachine == null)

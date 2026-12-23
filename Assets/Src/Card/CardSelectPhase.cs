@@ -93,8 +93,6 @@ public class CardSelectPhase : MonoBehaviour, IBattlePhase
     public event Action<IReadOnlyList<CardInstance>> AllSelected;
 
     // カード選択中は Enter を自前で消費し、全員確定後に自分で遷移する。
-    public bool BlocksDebugAdvance => true;
-
     private List<CardInstance> currentHand;
     private int[] turnOrder;
     private int turnIndex;        // turnOrder のインデックス

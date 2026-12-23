@@ -25,8 +25,6 @@ public class BattleResultPhase : MonoBehaviour, IBattlePhase
     [Tooltip("部位破壊演出の時間(秒)")]
     public float partDestroyEffectDuration = 0.8f;
 
-    public bool BlocksDebugAdvance => true;
-
     private Coroutine routine;
     private BattleResultIMGUIHelper guiHelper;
     // 破壊演出で SetActive(false) にした Enemy を、非アクティブでも参照して再表示するためのキャッシュ。

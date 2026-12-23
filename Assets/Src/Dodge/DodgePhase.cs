@@ -29,8 +29,6 @@ public class DodgePhase : MonoBehaviour, IBattlePhase
     // 中央フィールド。退場時に非アクティブになり GameObject.Find で見つからなくなるため、最初に見つけた/作ったものを使い回す
     private GameObject cachedField;
 
-    public bool BlocksDebugAdvance => true;
-
     private void Awake()
     {
         // マネージャーがアタッチされていなければ追加

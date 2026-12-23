@@ -528,47 +528,8 @@ public class BattleStateMachine : MonoBehaviour
             return;
         }
 
-        // フェーズ Tick 中に ChangeState されたかを検知するため遷移前の状態を保持
-        State prevState = currentState;
-
-        // 毎フレーム現在フェーズの Tick を呼ぶ
+        // 毎フレーム現在フェーズの Tick を呼ぶ(フェーズの切替は各フェーズが ChangeState で行う)
         currentPhase?.Tick();
-
-        // Tick 内でフェーズ遷移が起きていれば、デバッグ Enter の二重発火を防ぐためここで打ち切る
-        if (currentState != prevState) return;
-
-        // フェーズが Enter を自前で消費する場合(例: カード選択中)はデバッグ自動遷移しない
-        if (currentPhase != null && currentPhase.BlocksDebugAdvance) return;
-
-        // デバッグ用: Enter キーで次のフェーズへ切り替える（テンポラリ）
-        // 実装後は入力管理に移すことを推奨
-        bool enterPressed = false;
-
-        // 1) 新しい Input System パッケージ経由でのチェック（プロジェクトが Input System を使っている場合）
-        // Keyboard.current が null でないことを確認してから参照する
-        if (Keyboard.current != null)
-        {
-            enterPressed = Keyboard.current.enterKey.wasPressedThisFrame || Keyboard.current.numpadEnterKey.wasPressedThisFrame;
-        }
-
-        // 2) 旧来の Input.System (UnityEngine.Input) をフォールバックで試す。
-        // Player Settings が新しい Input System に切り替わっていると例外が投げられるため try/catch で保護する。
-        if (!enterPressed)
-        {
-            try
-            {
-                enterPressed = UnityEngine.Input.GetKeyDown(UnityEngine.KeyCode.Return) || UnityEngine.Input.GetKeyDown(UnityEngine.KeyCode.KeypadEnter);
-            }
-            catch (System.InvalidOperationException)
-            {
-                // Legacy Input が無効な場合は何もしない（enterPressed は false のまま）
-            }
-        }
-
-        if (enterPressed)
-        {
-            NextState();
-        }
     }
 
     /// <summary>
